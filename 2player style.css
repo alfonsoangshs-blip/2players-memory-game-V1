@@ -1,0 +1,340 @@
+:root {
+  --bg: #f7f3ff;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(126, 100, 160, 0.2);
+  --text: #352e49;
+  --muted: #817791;
+  --accent: #9878c9;
+  --accent-2: #e89ab3;
+  --match: #67b99a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(600px circle at 15% 10%, rgba(255, 196, 214, 0.58), transparent 60%),
+    radial-gradient(600px circle at 85% 90%, rgba(194, 179, 245, 0.55), transparent 60%);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 6.5vw, 3rem);
+  font-weight: 800;
+  color: #493b65;
+}
+
+#menu-screen[hidden],
+#game-screen[hidden],
+#result-screen[hidden] {
+  display: none;
+}
+
+.menu-screen {
+  width: min(100%, 460px);
+  margin: 4vh auto 0;
+  padding: clamp(24px, 6vw, 36px);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 253, 0.9));
+  box-shadow: 0 20px 60px rgba(91, 67, 124, 0.14);
+}
+
+.menu-screen .eyebrow {
+  margin: 0 0 12px;
+  color: #9878c9;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.menu-description {
+  max-width: 320px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.menu-controls {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.menu-controls label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+#difficulty {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.menu-controls input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+#difficulty:focus-visible {
+  outline: 3px solid #b89cde;
+  outline-offset: 3px;
+}
+
+.menu-controls input:focus-visible {
+  outline: 3px solid #b89cde;
+  outline-offset: 3px;
+}
+
+#stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+#stats p {
+  margin: 0;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 20px 0 12px;
+}
+
+.game-stats p,
+.player-panel p {
+  margin: 0;
+}
+
+.player-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  gap: 12px;
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.player-panel {
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--panel);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.player-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.player-panel.active-player {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(152, 120, 201, 0.25);
+}
+
+#current-turn {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+#current-player {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.result-screen .eyebrow {
+  margin: 0 0 12px;
+  color: #9878c9;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#result-details {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#game-screen {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.game-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-header h1 {
+  margin-bottom: 0;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), 76px);
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto;
+}
+
+.card {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+/* The "?" shown on a hidden card */
+.card::before {
+  content: "?";
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* The emoji stays out of the page until the card is flipped */
+.card .face {
+  display: none;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 3px solid #b89cde;
+  outline-offset: 3px;
+}
+
+.card.flipped,
+.card.matched {
+  background: rgba(194, 179, 245, 0.52);
+}
+
+.card.flipped::before,
+.card.matched::before {
+  content: none;
+}
+
+.card.flipped .face,
+.card.matched .face {
+  display: block;
+}
+
+.card.matched {
+  border-color: var(--match);
+  background: rgba(103, 185, 154, 0.24);
+  cursor: default;
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.action-button,
+#restart {
+  margin-top: 8px;
+  min-width: 132px;
+  padding: 12px 24px;
+  border: 2px solid #8d70c5;
+  border-radius: 999px;
+  background: #8d70c5;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(115, 84, 162, 0.2);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.action-button:hover,
+#restart:hover {
+  transform: translateY(-2px);
+  background: #7658ad;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(115, 84, 162, 0.28);
+}
+
+.action-button:active,
+#restart:active {
+  transform: translateY(0);
+}
+
+.action-button:focus-visible,
+#restart:focus-visible {
+  outline: 3px solid #b89cde;
+  outline-offset: 3px;
+}
+
+.secondary-button {
+  min-width: auto;
+  padding: 9px 16px;
+  border-color: #e5adc1;
+  background: rgba(232, 154, 179, 0.2);
+  color: #88556c;
+}
+
+@media (max-width: 420px) {
+  .game-header {
+    gap: 8px;
+  }
+
+  #board {
+    grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+    width: min(100%, 340px);
+    gap: 9px;
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

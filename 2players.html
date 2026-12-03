@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Player Memory Game</title>
+  <link rel="stylesheet" href="2player%20style.css">
+</head>
+<body>
+  <main>
+    <section id="menu-screen" class="menu-screen">
+      <h1>Two-Player Memory Game</h1>
+      <p>Take turns finding pairs. A match earns points and keeps your turn.</p>
+      <div class="menu-controls">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy">Easy · 90 seconds</option>
+          <option value="medium" selected>Medium · 70 seconds</option>
+          <option value="hard">Hard · 50 seconds</option>
+        </select>
+        <label for="player-one-name">Player 1 name:</label>
+        <input id="player-one-name" type="text" maxlength="18" placeholder="Player 1" autocomplete="off">
+        <label for="player-two-name">Player 2 name:</label>
+        <input id="player-two-name" type="text" maxlength="18" placeholder="Player 2" autocomplete="off">
+        <button id="start-game" class="action-button" type="button">Start Game</button>
+      </div>
+    </section>
+
+    <section id="game-screen" hidden>
+      <header class="game-header">
+        <h1>Two-Player Memory Game</h1>
+        <button id="back-to-menu" class="action-button secondary-button" type="button">Menu</button>
+      </header>
+      <div class="game-stats">
+        <p>Moves: <span id="moves">0</span></p>
+        <p>Time: <span id="time" aria-label="Time remaining">1:10</span></p>
+      </div>
+      <div class="player-scoreboard">
+        <section id="player-one-panel" class="player-panel">
+          <h2 id="player-one-label">Player 1</h2>
+          <p><span id="player-one-score">0</span> points</p>
+        </section>
+        <section id="player-two-panel" class="player-panel">
+          <h2 id="player-two-label">Player 2</h2>
+          <p><span id="player-two-score">0</span> points</p>
+        </section>
+      </div>
+      <p id="current-turn" aria-live="polite">Turn: <span id="current-player">Player 1</span></p>
+      <div id="board" role="group" aria-label="Memory card board"></div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <button id="restart" class="action-button" type="button">Restart</button>
+    </section>
+
+    <section id="result-screen" class="menu-screen result-screen" hidden>
+      <p class="eyebrow" id="result-kicker">Game complete</p>
+      <h1 id="result-title">Player 1 Wins!</h1>
+      <p id="result-details"></p>
+      <div class="result-actions">
+        <button id="play-again" class="action-button" type="button">Play Again</button>
+        <button id="result-menu" class="action-button secondary-button" type="button">Menu</button>
+      </div>
+    </section>
+  </main>
+  <script src="2player%20script.js"></script>
+</body>
+</html>
